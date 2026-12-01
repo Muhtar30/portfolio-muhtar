@@ -280,11 +280,58 @@ h1 .w>span{display:inline-block;transform:translateY(110%);animation:up .9s cubi
 .note{margin-top:12px;font-size:12px;color:var(--mut)}
 @media(max-width:560px){.sb>div{grid-template-columns:78px 1fr 88px;gap:8px}.sb u{font-size:12.5px}.seg button{padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){.pn.swap>*,.tab.on{animation:none}.simc .tk i{transition:none}}
+
+/* ===== skill popover ===== */
+.sk-hint{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+.sk-hint i{width:8px;height:8px;border-radius:50%;background:var(--ac);flex:none;animation:skp 2s ease-out infinite}
+@keyframes skp{0%{box-shadow:0 0 0 0 rgba(12,107,74,.45)}100%{box-shadow:0 0 0 10px rgba(12,107,74,0)}}
+.chip.sk{display:inline-flex;align-items:center;gap:9px;font-family:inherit;cursor:pointer;transition:.2s;line-height:1.4}
+.chip.sk .pp{display:inline-flex;gap:2px}
+.chip.sk .pp u{width:4px;height:10px;border-radius:2px;background:#D5DAD2;transition:.2s}
+.chip.sk .pp u.on{background:var(--ac)}
+.chip.sk:hover,.chip.sk:focus-visible,.chip.sk[aria-expanded=true]{background:var(--acs);border-color:var(--ac);color:var(--acd);transform:translateY(-2px)}
+#skpv{position:fixed;z-index:70;width:min(330px,calc(100vw - 24px));padding:18px 18px 16px;border-radius:18px;background:var(--sf);border:1px solid var(--acb);box-shadow:0 24px 60px -20px rgba(16,24,38,.35),0 0 0 4px rgba(12,107,74,.06);opacity:0;visibility:hidden;transform:translateY(6px) scale(.98);transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none}
+#skpv.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#skpv .t{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#skpv h4{font:600 17px/1.25 'Fraunces',serif;color:var(--ink)}
+#skpv .lvl{flex:none;font-size:11px;font-weight:800;color:var(--acd);background:var(--acs);border:1px solid var(--acb);border-radius:999px;padding:3px 10px}
+#skpv .mt{display:flex;gap:4px;margin:12px 0 4px}
+#skpv .mt u{flex:1;height:5px;border-radius:3px;background:#E3E6DF}
+#skpv .mt u.on{background:linear-gradient(90deg,var(--ac),#2E9A72)}
+#skpv ul{list-style:none;margin:12px 0 0;display:grid;gap:7px}
+#skpv li{position:relative;padding-left:22px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+#skpv li::before{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:var(--acs) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='%230C6B4A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+#skpv .pf{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--acs);border:1px solid var(--acb);font-size:12.5px;line-height:1.5;color:var(--acd)}
+#skpv .pf b{display:block;font-size:11px;letter-spacing:.04em;margin-bottom:2px}
+#skpv .ar{position:absolute;left:var(--ax,50%);width:12px;height:12px;background:var(--sf);border:1px solid var(--acb);transform:translateX(-50%) rotate(45deg)}
+#skpv.dn .ar{top:-7px;border-right:0;border-bottom:0}
+#skpv.up .ar{bottom:-7px;border-left:0;border-top:0}
+@media(prefers-reduced-motion:reduce){.sk-hint i{animation:none}#skpv{transition:none}}
+@media print{#skpv,.sk-hint{display:none!important}}
+
+/* ringkasan 10 detik */
+.ten{text-align:left;margin-left:auto;margin-right:auto;margin-top:24px;max-width:560px;border-radius:18px;background:var(--sf);border:1px solid var(--acb);box-shadow:var(--sh);overflow:hidden}
+.ten>b{display:block;padding:9px 18px;background:var(--acs);border-bottom:1px solid var(--acb);font-size:12.5px;font-weight:800;color:var(--acd)}
+.ten dl{display:grid;grid-template-columns:96px 1fr;gap:10px 14px;padding:16px 18px;font-size:14px;line-height:1.55}
+.ten dt{font-weight:800;font-size:13px;color:var(--ac)}.ten dd{color:var(--ink);min-width:0}
+/* 90 hari */
+.rn{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.rn>*{min-width:0}
+.rn .card{display:flex;flex-direction:column;gap:2px}
+.rn .pb{height:5px;border-radius:3px;background:#E3E6DF;margin-bottom:14px;overflow:hidden}.rn .pb i{display:block;height:100%;width:var(--w);border-radius:3px;background:linear-gradient(90deg,var(--ac),#2E9A72)}
+.rn em{font-style:normal;font-size:13px;font-weight:800;color:var(--ac)}.rn h3{margin:2px 0 8px}
+.rn ul{list-style:none;display:grid;gap:8px;margin-bottom:14px}.rn li{position:relative;padding-left:18px;font-size:14px;line-height:1.55;color:var(--mut)}
+.rn li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.rn .res{margin-top:auto}.rn .res b{font-size:17px}
+section .cta{margin-top:26px}
+#pf{overflow-x:clip}
+#perjalanan{overflow-x:clip}
+@media(max-width:860px){.rn{grid-template-columns:1fr}}
+@media(max-width:480px){.ten dl{grid-template-columns:1fr;gap:1px;padding:14px 16px}.ten dd{margin-bottom:10px}.ten dd:last-child{margin-bottom:0}}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mukhamat Muhtar","jobTitle":"Head of Business Operation","worksFor":{"@type":"Organization","name":"J&T Cargo"},"address":{"@type":"PostalAddress","addressLocality":"Jakarta Timur","addressCountry":"ID"},"email":"mailto:mmukhamat123@gmail.com","sameAs":["https://www.linkedin.com/in/mukhamat-muhtar"]}</script>
 </head><body>
 <div id="intro"><div><b>Mukhamat Muhtar</b><small>Head of Business Operation</small></div></div><div id="glow"></div><div id="pg"></div>
 <nav><a class="lg" href="#top"><span class="lav"><img alt=""></span>M<span class="dot">.</span>Muhtar</a>
-<ul><li><a href="#dampak">Dampak</a></li><li><a href="#karya">Karya</a></li><li><a href="#perjalanan">Perjalanan</a></li><li><a href="#keahlian">Keahlian</a></li><li><a href="#konsultasi">Konsultasi</a></li><li><a href="#tanya">Tanya Muhtar</a></li><li><a href="#kontak">Kontak</a></li></ul>
+<ul><li><a href="#perjalanan">Perjalanan</a></li><li><a href="#dampak">Dampak</a></li><li><a href="#karya">Karya</a></li><li><a href="#keahlian">Keahlian</a></li><li><a href="#konsultasi">Konsultasi</a></li><li><a href="#tanya">Tanya Muhtar</a></li><li><a href="#kontak">Kontak</a></li></ul>
 <div class="navc"><button class="btn solid sm" id="cvb" onclick="document.body.classList.contains('cvmode')?hideCV():showCV()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span id="cvl">CV</span></button>
 <button class="btn sm icon" id="mb" onclick="document.body.classList.toggle('menu')" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></nav>
 
@@ -296,12 +343,15 @@ h1 .w>span{display:inline-block;transform:translateY(110%);animation:up .9s cubi
 <p class="lead">Dari kurir menjadi Head of Business Operation dalam delapan tahun — dengan membangun sistem yang membuat operasi logistik terukur, cepat, dan berbasis data.</p>
 <p class="sub">Lebih dari 10 tahun di logistik dan ekspedisi. Saya mengubah proses kerja yang rumit menjadi sistem yang rapi: template Excel dinamis, dashboard eksekutif, dan tiga aplikasi bisnis yang saya bangun sendiri dan dipakai lintas departemen.</p>
 <div class="cta"><a class="btn solid" href="#karya">Lihat Karya</a><a class="btn" href="https://bit.ly/donlotcv" target="_blank" rel="noopener">Unduh CV</a><a class="btn" href="https://wa.me/6281383533442?text=Halo%20Pak%20Muhtar%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l2-5.4a8.3 8.3 0 0 1-.9-3.8A8.4 8.4 0 0 1 12.6 3a8.4 8.4 0 0 1 8.4 8.5z"/></svg>WhatsApp</a></div>
-<div class="snap"><b>Snapshot 30 detik:</b> Head of Business Operation, 10+ tahun di logistik. <b>Cocok untuk peran:</b> Business Operation, Logistics &amp; Supply Chain Operations, Process Improvement berbasis data. <b>Domisili:</b> Jakarta Timur.</div></div>
+<div class="ten"><b>Ringkasan 10 detik</b><dl><dt>Siapa</dt><dd>Head of Business Operation, J&amp;T Cargo. 10+ tahun di logistik, dari kurir ke kepala departemen.</dd><dt>Bukti</dt><dd>Laporan harian 3 jam jadi 10 menit. Coverage outlet 75% ke 100%. Efisiensi biaya 18%, rute 20%.</dd><dt>Cocok untuk</dt><dd>Business Operation, Logistics &amp; Supply Chain, Process Improvement berbasis data.</dd><dt>Siap</dt><dd>Berdomisili di Jakarta Timur, terbuka untuk peluang kerja.</dd></dl></div></div>
 <div class="phw"><i class="rg"></i><div class="ph"><img data-id="1BF59swLmWDnV6Fp5K8g65k0qDhF3KRRq" data-w="1000" alt="Foto Mukhamat Muhtar" onerror="this.classList.add('dead')"></div><span class="stk s1"><b>10+</b> tahun di logistik</span><span class="stk s2"><b>18%</b> efisiensi biaya</span><span class="stk s3"><b>3</b> aplikasi bisnis</span></div></section>
 
 <div class="stats rv" id="stats"></div>
 
 <div class="mq" id="mq" aria-hidden="true"></div>
+
+<section id="perjalanan" class="rv"><span class="eb">Perjalanan Karier</span><h2>Dari level lapangan ke kepala departemen</h2>
+<p class="sub">Sepuluh tahun tumbuh dari kurir menjadi Head of Business Operation — setiap posisi saya manfaatkan untuk memperbaiki cara kerja, bukan sekadar menjalankan.</p><div class="tl" id="timeline"></div></section>
 
 <section id="dampak" class="rv"><span class="eb">Dampak Terukur</span><h2>Masalah, aksi, hasil</h2>
 <p class="sub">Tiga hasil kerja yang paling relevan untuk rekruter, lengkap dengan konteks masalah dan cara saya menyelesaikannya.</p>
@@ -314,16 +364,7 @@ h1 .w>span{display:inline-block;transform:translateY(110%);animation:up .9s cubi
 <section id="karya" class="rv"><span class="eb">Karya Inovasi</span><h2>Tiga aplikasi, satu tujuan: kerja lebih mudah</h2>
 <p class="sub">Tiga aplikasi bisnis yang saya bangun dan dipakai langsung oleh tim di J&amp;T Cargo. Ketiganya diikutkan dalam Kompetisi Inovasi J&amp;T Cargo 2026.</p>
 <div class="tabs" id="tabs"></div><div class="pn" id="pn"></div>
-<div class="simc" id="sim"><div class="sh"><span class="eb">Coba Sendiri</span><h3>Berapa waktu yang terhemat?</h3></div>
-<div class="seg" id="seg" role="tablist"><button class="on" data-m="inv" type="button">Pembuatan invoice</button><button data-m="rep" type="button">Laporan harian</button></div>
-<div class="sl"><label for="sr"><span id="sl">Jumlah invoice</span></label><div class="sv"><b id="sv">500</b> <span id="su">invoice</span></div></div>
-<input type="range" id="sr" min="10" max="500" step="10" value="500">
-<div class="sb"><div><span>Cara manual</span><b class="tk"><i id="b1" style="--w:100%"></i></b><u id="t1"></u></div><div class="a"><span>Dengan sistem</span><b class="tk"><i id="b2" style="--w:3%"></i></b><u id="t2"></u></div></div>
-<div class="res2" id="rs"></div><p class="note" id="sn"></p></div>
 <p class="sub" style="margin-top:22px;font-size:14px">Aplikasi internal lainnya: Presensi Karyawan dan Analisis Profit Loss Finance.</p></section>
-
-<section id="perjalanan" class="rv"><span class="eb">Perjalanan Karier</span><h2>Dari level lapangan ke kepala departemen</h2>
-<p class="sub">Sepuluh tahun tumbuh dari kurir menjadi Head of Business Operation — setiap posisi saya manfaatkan untuk memperbaiki cara kerja, bukan sekadar menjalankan.</p><div class="tl" id="timeline"></div></section>
 
 <section id="keahlian" class="rv"><span class="eb">Keahlian</span><h2>Alat dan kompetensi</h2>
 <div class="g2"><div class="card"><h3>Tools &amp; Software</h3><div class="chips" id="tools"></div></div><div class="card"><h3>Kompetensi</h3><div class="chips" id="skills"></div></div>
@@ -335,6 +376,15 @@ h1 .w>span{display:inline-block;transform:translateY(110%);animation:up .9s cubi
 <div class="card"><h3>Tahu operasi dari akarnya</h3><p>Karier saya dimulai dari mengantar paket sebagai kurir, lalu naik mengelola SLA, rute, dan mitra, sampai menyusun KPI dan analisis profit-loss di Head Office. Keputusan yang saya ambil selalu berpijak pada realita lapangan, bukan asumsi.</p><div class="meta"><b>Kurir &rarr; Head of Business Operation</b> dalam 8 tahun</div></div>
 <div class="card"><h3>Menggerakkan orang dan mitra</h3><p>Memimpin tim 34 orang, menyusun SOP internal dan sistem monitoring berlapis, serta mengedukasi mitra bisnis agar standar layanan naik bersama. Hasilnya terukur: coverage outlet naik dari 75% menjadi 100%.</p><div class="meta"><b>Coverage outlet 75% &rarr; 100%</b> &middot; <b>34 anggota tim</b> dipimpin</div></div>
 </div></section>
+
+<section id="rencana" class="rv"><span class="eb">Kontribusi Awal</span><h2>90 hari pertama saya di tim Anda</h2>
+<p class="sub">Pendekatan yang saya pakai di setiap peran operasional: pahami, bangun, ukur. Detailnya saya sesuaikan dengan kondisi perusahaan Anda.</p>
+<div class="rn">
+<div class="card"><div class="pb"><i style="--w:33%"></i></div><em>Hari 1&ndash;30</em><h3>Memahami</h3><ul><li>Memetakan alur proses, KPI, dan sumber data yang ada</li><li>Berdiskusi dengan pemangku kepentingan lintas tim</li><li>Menemukan tiga titik pemborosan terbesar</li></ul><div class="res"><b>Peta proses &amp; prioritas</b><span>hasil di akhir bulan pertama</span></div></div>
+<div class="card"><div class="pb"><i style="--w:66%"></i></div><em>Hari 31&ndash;60</em><h3>Membangun</h3><ul><li>Mengerjakan satu atau dua perbaikan cepat, misalnya laporan otomatis atau dashboard KPI</li><li>Menyusun SOP dan standar kerja</li><li>Menetapkan baseline untuk pengukuran</li></ul><div class="res"><b>Dashboard &amp; SOP pertama</b><span>hasil di akhir bulan kedua</span></div></div>
+<div class="card"><div class="pb"><i style="--w:100%"></i></div><em>Hari 61&ndash;90</em><h3>Mengukur</h3><ul><li>Membandingkan hasil dengan baseline</li><li>Melatih tim agar sistem berjalan tanpa saya</li><li>Menyusun rencana perbaikan kuartal berikutnya</li></ul><div class="res"><b>Hasil terukur &amp; rencana lanjutan</b><span>hasil di akhir bulan ketiga</span></div></div>
+</div>
+<div class="cta"><a class="btn solid" href="https://wa.me/6281383533442?text=Halo%20Pak%20Muhtar%2C%20saya%20ingin%20mendiskusikan%20rencana%2090%20hari%20untuk%20tim%20kami." target="_blank" rel="noopener">Diskusikan untuk tim Anda</a></div></section>
 
 <section id="momen" class="rv"><span class="eb">Dokumentasi</span><h2>Bukti kerja, bukan sekadar angka</h2><div class="ph4" id="mom"></div></section>
 
@@ -432,8 +482,55 @@ const MOM=[['1PQt-ATHYB1TLuDPW8jjkW4Xo_JDvPbqA','Memimpin 34 anggota tim — J&T
 const chip=a=>a.map(x=>`<span class="chip">${x}</span>`).join('');
 $('#stats').innerHTML=STATS.map(s=>`<div class="st"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 $('#timeline').innerHTML=TL.map(t=>`<div class="ti"><em>${t[0]}</em><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('');
-$('#tools').innerHTML=chip(['Microsoft Excel (lanjutan)','Google Spreadsheet','Google Apps Script','Looker Studio','Google Sites','Feishu Base','Microsoft Word','PowerPoint']);
-$('#skills').innerHTML=chip(['Manajemen operasional','Leadership','Quality control','Analisis data','Problem solving','Koordinasi lintas departemen']);
+/* data keahlian: edit level (1-5), poin, dan bukti sesuai kenyataan */
+const SK={
+'Microsoft Excel (lanjutan)':[5,['Dashboard dinamis untuk pimpinan','Pivot table & rumus bertingkat (INDEX-MATCH, SUMIFS)','Automasi laporan dengan macro/VBA','Template laporan yang dipakai lintas tim'],'Laporan harian dari 2–3 jam menjadi 10 menit.'],
+'Google Spreadsheet':[5,['Database ringan multi-user','Formula array, QUERY, IMPORTRANGE','Laporan otomatis yang selalu ter-update'],'Menjadi fondasi data untuk aplikasi internal.'],
+'Google Apps Script':[4,['Membangun aplikasi web dari nol','Sambung Spreadsheet, Gmail, dan Drive','Login, dashboard, dan alur approval'],'Tiga aplikasi bisnis internal diikutkan di Kompetisi Inovasi 2026.'],
+'Looker Studio':[4,['Dashboard KPI interaktif','Visual untuk rapat manajemen','Terhubung ke data Spreadsheet'],'Monitoring KPI lebih cepat dibaca pimpinan.'],
+'Google Sites':[3,['Portal informasi internal','Halaman referensi tim yang rapi'],'Satu tempat untuk SOP dan tautan kerja.'],
+'Feishu Base':[4,['Database kolaboratif untuk operasional','Tampilan tabel, kanban, dan formulir','Otomasi alur kerja antar tim'],'Dipakai harian di lingkungan kerja J&T.'],
+'Microsoft Word':[4,['SOP dan dokumen resmi','Laporan terstruktur','Template dokumen standar'],'Menyusun SOP internal yang dipakai tim.'],
+'PowerPoint':[4,['Presentasi eksekutif dan paparan data','Storytelling dari angka ke keputusan','Materi pelatihan tim'],'Presentasi inovasi untuk penilaian manajemen.'],
+'Manajemen operasional':[5,['Menyusun KPI seluruh departemen Head Office','Memetakan proses dan titik pemborosan','Memantau target dan mengeksekusi perbaikan'],'Efisiensi biaya 18% dan efisiensi rute 20%.'],
+'Leadership':[5,['Memimpin tim lintas level','Membina dari lapangan sampai manajerial','Menetapkan standar kerja bersama'],'Memimpin 34 anggota tim di J&T Express HQ.'],
+'Quality control':[5,['Analisis SLA end point','Monitoring ketepatan waktu delivery','Penanganan kendala dan klien VIP'],'Coverage outlet naik dari 75% ke 100%.'],
+'Analisis data':[5,['Membaca tren dan akar masalah','Mengubah data mentah jadi rekomendasi','Validasi angka sebelum jadi keputusan'],'Rekomendasi berbasis data yang dipakai manajemen.'],
+'Problem solving':[4,['Merumuskan masalah dengan jelas','Menguji solusi lalu menstandarkannya','Menyederhanakan proses yang rumit'],'Dari kurir ke Head of Business Operation lewat perbaikan proses.'],
+'Koordinasi lintas departemen':[5,['Menyatukan kepentingan banyak tim','Follow-up yang jelas dan terukur','Komunikasi ke level pimpinan'],'Koordinasi seluruh departemen Head Office.']};
+const LV=['','Dasar','Cukup','Menengah','Mahir','Ahli'];
+const pips=n=>'<span class="pp" aria-hidden="true">'+[1,2,3,4,5].map(i=>`<u class="${i<=n?'on':''}"></u>`).join('')+'</span>';
+const skc=a=>a.map(x=>{const d=SK[x];return `<button type="button" class="chip sk" data-k="${x}" aria-expanded="false" aria-controls="skpv">${x}${d?pips(d[0]):''}</button>`}).join('');
+$('#tools').innerHTML=skc(['Microsoft Excel (lanjutan)','Google Spreadsheet','Google Apps Script','Looker Studio','Google Sites','Feishu Base','Microsoft Word','PowerPoint']);
+$('#skills').innerHTML=skc(['Manajemen operasional','Leadership','Quality control','Analisis data','Problem solving','Koordinasi lintas departemen']);
+(function(){
+ const pv=document.createElement('div');pv.id='skpv';pv.setAttribute('role','tooltip');document.body.appendChild(pv);
+ let cur=null,tm=null;const touch=matchMedia('(hover:none)').matches;
+ function show(b){
+  const d=SK[b.dataset.k];if(!d)return;clearTimeout(tm);
+  if(cur&&cur!==b)cur.setAttribute('aria-expanded','false');
+  cur=b;b.setAttribute('aria-expanded','true');
+  pv.innerHTML=`<i class="ar"></i><div class="t"><h4>${b.dataset.k}</h4><span class="lvl">${LV[d[0]]}</span></div><div class="mt" aria-hidden="true">${[1,2,3,4,5].map(i=>`<u class="${i<=d[0]?'on':''}"></u>`).join('')}</div><ul>${d[1].map(x=>`<li>${x}</li>`).join('')}</ul><div class="pf"><b>BUKTI NYATA</b>${d[2]}</div>`;
+  pv.classList.add('on');place(b);
+ }
+ function place(b){
+  const r=b.getBoundingClientRect(),w=pv.offsetWidth,h=pv.offsetHeight,vw=innerWidth,vh=innerHeight;
+  let x=Math.min(Math.max(12,r.left+r.width/2-w/2),vw-w-12);
+  const below=vh-r.bottom>=h+16||r.top<h+16;
+  let y=below?r.bottom+12:r.top-h-12;
+  pv.classList.toggle('dn',below);pv.classList.toggle('up',!below);
+  pv.style.left=x+'px';pv.style.top=Math.max(8,y)+'px';
+  pv.style.setProperty('--ax',Math.min(Math.max(24,r.left+r.width/2-x),w-24)+'px');
+ }
+ function hide(){clearTimeout(tm);tm=setTimeout(()=>{pv.classList.remove('on');if(cur)cur.setAttribute('aria-expanded','false');cur=null},touch?0:120)}
+ document.addEventListener('mouseover',e=>{if(touch)return;const b=e.target.closest('.chip.sk');if(b)show(b);else if(!e.target.closest('#skpv'))hide()});
+ document.addEventListener('focusin',e=>{if(touch)return;const b=e.target.closest&&e.target.closest('.chip.sk');if(b)show(b)});
+ document.addEventListener('focusout',e=>{if(!touch&&e.target.closest&&e.target.closest('.chip.sk'))hide()});
+ document.addEventListener('click',e=>{const b=e.target.closest('.chip.sk');if(b){if(touch||e.detail===0||cur!==b){cur===b&&touch?hide():show(b)}}else if(!e.target.closest('#skpv'))hide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ addEventListener('scroll',()=>{if(cur)place(cur)},{passive:true});addEventListener('resize',()=>{if(cur)place(cur)});
+})();
+
 $('#mom').innerHTML=MOM.map(m=>`<figure data-b="${U(m[0],1200)}"><img loading="lazy" referrerpolicy="no-referrer" src="${U(m[0],500)}" alt="${m[1]}" onerror="this.classList.add('dead')"><figcaption>${m[1]}</figcaption></figure>`).join('');
 document.querySelectorAll('img[data-id]').forEach(i=>{i.referrerPolicy='no-referrer';i.src=U(i.dataset.id,i.dataset.w||800)});
 
@@ -568,6 +665,7 @@ function findAnswer(msg){const lower=msg.toLowerCase();
  if(lower.includes('download cv')||lower.includes('unduh cv')){window.open('https://bit.ly/donlotcv','_blank');return 'Proses unduh CV dimulai, silakan cek tab baru.'}
  if(/\bcv\b|resume/.test(lower))return 'CV lengkap saya bisa diunduh di sini: <a href="https://bit.ly/donlotcv" target="_blank">Unduh CV (PDF)</a> — atau ketik "download cv" untuk membuka langsung.';
  if(lower.includes('jobdesk')||lower.includes('riwayat pekerjaan')){showJobdeskOptions();return null}
+ if(has(msg,['belajar','excel','rumus','spreadsheet','vlookup','xlookup','sumifs','pivot'])&&!has(msg,['kemampuan','keahlian','skill','pengalaman','pencapaian','tools','jobdesk']))return 'Ingin belajar Excel? Silakan lanjut ke situs belajar saya: <a href="https://sites.google.com/view/rumusinajaid/home" target="_blank" rel="noopener"><strong>Rumusin Aja</strong></a>. Isinya panduan rumus dan Excel yang bisa dipelajari bertahap.<br><br>Kalau ingin tahu kemampuan Excel saya di dunia kerja, ketik \"keahlian\".';
  if(has(msg,['excel','template','memangkas','laporan','rumus','macro','pivot']))return profil.excel+'<br><br>'+followUps[2];
  if(has(msg,['aplikasi','dashboard','scm','tonase','financial','karya','inovasi']))return profil.aplikasi+'<br><br>'+followUps[1];
  if(has(msg,['perjalanan','karir','karier']))return 'Sepuluh tahun terakhir saya tumbuh dari level lapangan menjadi kepala departemen:<br><br>'+profil.perjalananKarir.join('<br>')+'<br><br>'+followUps[0];
@@ -603,8 +701,8 @@ $('#sendChatBtn').addEventListener('click',sendMessage);
 chatInput.addEventListener('keypress',e=>{if(e.key==='Enter')sendMessage()});
 setTimeout(()=>{
  addMessage('Halo! Saya <strong>'+profil.nama+'</strong> — '+profil.jabatan+', Jakarta Timur. Portofolio dan CV saya sudah dirangkum di sini: tanyakan perjalanan karier, jobdesk tiap posisi, pencapaian, keahlian, hingga domisili &amp; usia — semua saya jawab langsung dari data.',false);
- const chips=['Perjalanan karier','Pencapaian utama','Tanya jobdesk','Kenapa harus saya?','Keahlian & tools','Konsultasi','Kontak & CV'];
- const q={'Perjalanan karier':'ceritakan perjalanan kariermu','Pencapaian utama':'apa pencapaianmu','Tanya jobdesk':'tanya jobdesk','Kenapa harus saya?':'kenapa harus merekrut Anda','Keahlian & tools':'apa keahlianmu','Konsultasi':'konsultasi','Kontak & CV':'kontak'};
+ const chips=['Perjalanan karier','Pencapaian utama','Tanya jobdesk','Kenapa harus saya?','Keahlian & tools','Konsultasi','Kontak & CV','Belajar Excel'];
+ const q={'Perjalanan karier':'ceritakan perjalanan kariermu','Pencapaian utama':'apa pencapaianmu','Tanya jobdesk':'tanya jobdesk','Kenapa harus saya?':'kenapa harus merekrut Anda','Keahlian & tools':'apa keahlianmu','Konsultasi':'konsultasi','Kontak & CV':'kontak','Belajar Excel':'belajar excel'};
  const chipsDiv=document.createElement('div');chipsDiv.className='suggestion-chips';
  chips.forEach(c=>{const chipEl=document.createElement('span');chipEl.className='chip';chipEl.textContent=c;chipEl.onclick=()=>{chatInput.value=q[c]||c;sendMessage()};chipsDiv.appendChild(chipEl)});
  const msgDiv=document.createElement('div');msgDiv.className='chat-message bot';
@@ -687,19 +785,7 @@ function enh(ch){const a=APPS[ai],n=a.s.length,v=q('#pn .vw');if(!v)return;
  v.querySelector('.ar.r').onclick=e=>{e.stopPropagation();si=(si+1)%n;karya()};
  if(ch&&!RM){P.classList.add('swap');P.querySelectorAll('.imp b').forEach(b=>{const t=b.textContent,t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);b.textContent=t.replace(/\d+/g,m=>Math.round(m*e));if(k<1)raf(f)})(t0)})}}
 window.karya=function(){const ch=ai!==last;last=ai;P.classList.remove('swap');_k();enh(ch)};window.karya();
-/* simulator */
-const SC={inv:{l:'Jumlah invoice',u:'invoice',min:10,max:500,step:10,val:500,man:n=>n*10,app:n=>n*1.2/60,pre:'≤ ',note:'Dasar hitungan: ±10 menit per invoice secara manual; di SCM System 500 invoice selesai dalam kurang dari 10 menit. Angka ini perkiraan berdasarkan data tersebut.'},
- rep:{l:'Hari kerja per bulan',u:'hari',min:1,max:26,step:1,val:22,man:n=>n*150,app:n=>n*10,pre:'',note:'Dasar hitungan: laporan harian 2–3 jam (dipakai 2,5 jam) menjadi 10 menit dengan template Excel dinamis. Angka ini perkiraan.'}};
-const fmt=m=>{if(m<1)return Math.round(m*60)+' dtk';if(m<60)return Math.round(m)+' mnt';const h=Math.floor(m/60),r=Math.round(m-h*60);return h+' jam'+(r?' '+r+' mnt':'')};
-let mode='inv';const sr=q('#sr');
-function sim(){const c=SC[mode],v=+sr.value,man=c.man(v),ap=c.app(v),sv=man-ap;
- q('#sv').textContent=v;q('#su').textContent=c.u;q('#sl').textContent=c.l;
- q('#b1').style.setProperty('--w','100%');q('#b2').style.setProperty('--w',Math.max(2,ap/man*100).toFixed(1)+'%');
- q('#t1').textContent=fmt(man);q('#t2').textContent=c.pre+fmt(ap);
- q('#rs').innerHTML='<span>Terhemat '+fmt(sv)+'</span><em>setara '+(sv/480).toFixed(1).replace('.',',')+' hari kerja (8 jam)</em>';q('#sn').textContent=c.note}
-q('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;const c=SC[mode];
- [...q('#seg').children].forEach(x=>x.classList.toggle('on',x===b));sr.min=c.min;sr.max=c.max;sr.step=c.step;sr.value=c.val;sim()});
-sr.addEventListener('input',sim);sim();
+
 }catch(e){console.warn('karya tweak',e)}})();
 </script>
 </body>
